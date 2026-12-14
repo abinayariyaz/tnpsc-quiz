@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNPSC Quiz</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 p-4">
+  <div class="max-w-2xl mx-auto space-y-4">
+    <div class="bg-blue-700 text-white p-4 rounded-xl">
+      <h1 class="text-lg font-bold">TNPSC Practice Quiz</h1>
+      <p class="text-xs text-blue-100">Polity (10) & INM (10)</p>
+    </div>
+
+    <div class="flex gap-2">
+      <button onclick="setSub('polity')" id="b-polity" class="px-3 py-1.5 rounded bg-blue-600 text-white text-sm">Polity</button>
+      <button onclick="setSub('inm')" id="b-inm" class="px-3 py-1.5 rounded bg-white border text-sm">INM</button>
+      <button onclick="setSub('all')" id="b-all" class="px-3 py-1.5 rounded bg-white border text-sm">All</button>
+    </div>
+
+    <div id="list" class="space-y-3"></div>
+
+    <button onclick="checkAns()" class="px-4 py-2 rounded bg-blue-600 text-white font-semibold text-sm">Submit</button>
+    <div id="result" class="font-bold text-sm text-emerald-700"></div>
+  </div>
+
+  <script>
+    const Q = [
+      {s:"polity",q:"அரசியலமைப்பு ஏற்றுக்கொள்ளப்பட்ட நாள்?",o:["நவ 26, 1949","ஜன 26, 1950","ஆக 15, 1947","ஜன 24, 1950"],a:0,r:"நவம்பர் 26, 1949 அன்று ஏற்றுக்கொள்ளப்பட்டது."},
+      {s:"polity",q:"முகவுரை எத்தனை முறை திருத்தப்பட்டது?",o:["1 முறை","2 முறை","3 முறை","இல்லை"],a:0,r:"42-வது சட்டத் திருத்தம் (1976) மூலம் ஒரு முறை திருத்தப்பட்டது."},
+      {s:"polity",q:"அடிப்படை உரிமைகள் உள்ள பகுதி?",o:["பகுதி III","பகுதி IV","பகுதி II","பகுதி V"],a:0,r:"பகுதி III (பிரிவுகள் 12–35) அடிப்படை உரிமைகளைக் கூறுகிறது."},
+      {s:"polity",q:"சொத்துரிமை நீக்கப்பட்ட திருத்தம்?",o:["44-வது (1978)","42-வது (1976)","86-வது (2002)","61-வது (1989)"],a:0,r:"44-வது திருத்தம் மூலம் பிரிவு 300A-ன் கீழ் சட்ட உரிமையாக மாற்றப்பட்டது."},
+      {s:"polity",q:"குடியரசுத் தலைவர் குறைந்தபட்ச வயது?",o:["35 வயது","25 வயது","30 வயது","21 வயது"],a:0,r:"பிரிவு 58-ன் படி குறைந்தபட்ச வயது 35."},
+      {s:"polity",q:"பதவி நீக்க நடைமுறை (Impeachment) பிரிவு?",o:["பிரிவு 61","பிரிவு 52","பிரிவு 72","பிரிவு 356"],a:0,r:"பிரிவு 61 குடியரசுத் தலைவர் நீக்க முறையைக் கூறுகிறது."},
+      {s:"polity",q:"மன்னிப்பு வழங்கும் அதிகாரம் பிரிவு?",o:["பிரிவு 72","பிரிவு 63","பிரிவு 76","பிரிவு 110"],a:0,r:"பிரிவு 72 குடியரசுத் தலைவருக்கு மன்னிப்பு அதிகாரம் தருகிறது."},
+      {s:"polity",q:"பண மசோதாவை தீர்மானிப்பவர்?",o:["சபாநாயகர்","குடியரசுத் தலைவர்","பிரதமர்","ஆளுநர்"],a:0,r:"பிரிவு 110-ன் படி மக்களவை சபாநாயகர் இறுதி செய்வார்."},
+      {s:"polity",q:"தேசிய அவசர நிலை பிரிவு?",o:["பிரிவு 352","பிரிவு 356","பிரிவு 360","பிரிவு 368"],a:0,r:"பிரிவு 352 தேசிய அவசர நிலையைக் குறிக்கிறது."},
+      {s:"polity",q:"பஞ்சாயத்து ராஜ் சட்டத் திருத்தம்?",o:["73-வது (1992)","74-வது (1992)","42-வது (1976)","52-வது (1985)"],a:0,r:"73-வது திருத்தம் 11-வது அட்டவணையுடன் பஞ்சாயத்து ராஜ் அங்கீகாரம் தந்தது."},
+      {s:"inm",q:"1857 கிளர்ச்சி முதலில் தொடங்கிய இடம்?",o:["மீரட்","தில்லி","கான்பூர்","ஜான்சி"],a:0,r:"மே 10, 1857 அன்று மீரட்டில் தொடங்கியது."},
+      {s:"inm",q:"இந்திய தேசிய காங்கிரஸ் தொடங்கிய ஆண்டு?",o:["1885","1905","1906","1919"],a:0,r:"டிசம்பர் 28, 1885 அன்று தொடங்கப்பட்டது."},
+      {s:"inm",q:"வங்கப் பிரிவினை அறிவித்த வைஸ்ராய்?",o:["கர்சன் பிரபு","ரிப்பன் பிரபு","லிட்டன் பிரபு","கானிங் பிரபு"],a:0,r:"கர்சன் பிரபு 1905-ல் வங்கப் பிரிவினையை அறிவித்தார்."},
+      {s:"inm",q:"சூரத் பிளவு நடந்த ஆண்டு?",o:["1907","1916","1929","1931"],a:0,r:"1907 சூரத் மாநாட்டில் காங்கிரஸ் பிரிந்தது."},
+      {s:"inm",q:"காந்தி தென்னாப்பிரிக்காவிலிருந்து திரும்பிய நாள்?",o:["ஜன 9, 1915","ஆக 15, 1915","ஏப் 6, 1919","மார் 12, 1930"],a:0,r:"ஜனவரி 9, 1915 அன்று இந்தியா திரும்பினார்."},
+      {s:"inm",q:"ஜாலியன் வாலாபாக் படுகொலை நாள்?",o:["ஏப் 13, 1919","பிப் 5, 1922","மார் 23, 1931","ஆக 8, 1942"],a:0,r:"ஏப்ரல் 13, 1919 அன்று நிகழ்ந்தது."},
+      {s:"inm",q:"ஒத்துழையாமை இயக்கம் நிறுத்தப்பட்ட காரணம்?",o:["சௌரி சௌரா","சைமன் குழு","பூனா ஒப்பந்தம்","கிரிப்ஸ் தூது"],a:0,r:"1922 சௌரி சௌரா வன்முறை சம்பவத்தால் நிறுத்தப்பட்டது."},
+      {s:"inm",q:"பூரண ஸ்வராஜ் தீர்மானம் நிறைவேறிய மாநாடு?",o:["லாகூர் (1929)","கல்கத்தா (1920)","லக்னோ (1916)","பம்பாய் (1942)"],a:0,r:"1929 லாகூர் மாநாட்டில் நிறைவேற்றப்பட்டது."},
+      {s:"inm",q:"தண்டி யாத்திரை தொடங்கிய நாள்?",o:["மார்ச் 12, 1930","ஏப்ரல் 6, 1930","மார்ச் 5, 1931","ஆகஸ்ட் 8, 1942"],a:0,r:"மார்ச் 12, 1930 அன்று தொடங்கியது."},
+      {s:"inm",q:"வெள்ளையனே வெளியேறு தீர்மானம்?",o:["ஆகஸ்ட் 8, 1942","ஆகஸ்ட் 15, 1942","ஜூன் 3, 1947","ஜூலை 18, 1947"],a:0,r:"ஆகஸ்ட் 8, 1942 பம்பாய் மாநாட்டில் நிறைவேற்றப்பட்டது."}
+    ];
+    let sub = "polity";
+    function setSub(s){ sub=s; render(); }
+    function render(){
+      const items = sub==="all" ? Q : Q.filter(x=>x.s===sub);
+      document.getElementById("list").innerHTML = items.map((x,i)=>`
+        <div class="bg-white p-3 rounded-xl border space-y-2">
+          <div class="text-sm font-bold">${i+1}. ${x.q}</div>
+          ${x.o.map((op,oi)=>`<label class="block text-sm"><input type="radio" name="q${i}" value="${oi}" class="mr-2">${op}</label>`).join("")}
+          <div id="r${i}" class="hidden text-xs bg-slate-100 p-2 rounded"></div>
+        </div>`).join("");
+      document.getElementById("result").textContent="";
+    }
+    function checkAns(){
+      const items = sub==="all" ? Q : Q.filter(x=>x.s===sub);
+      let c=0;
+      items.forEach((x,i)=>{
+        const sel=document.querySelector(`input[name="q${i}"]:checked`);
+        const ok=sel && Number(sel.value)===x.a;
+        if(ok) c++;
+        const el=document.getElementById("r"+i);
+        el.classList.remove("hidden");
+        el.innerHTML=`<b>${ok?"சரி":"தவறு — விடை: "+x.o[x.a]}</b>: காரணம் — ${x.r}`;
+      });
+      document.getElementById("result").textContent=`மதிப்பெண்: ${c} / ${items.length}`;
+    }
+    render();
+  </script>
+</body>
+</html>
